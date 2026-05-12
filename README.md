@@ -1,71 +1,51 @@
-# PemaLoselMaurer_02240353_DSO101_A4 — CI/CD Pipeline
+# DSO101 Assignment 4 - Complete CI/CD Pipeline with Testing & Deployment
 
-A Flask web application with a complete CI/CD pipeline using GitHub Actions and Render.
+**Name:** Pema Losel Maurer
+**Student ID:** 02240353
+
+---
 
 ## Project Structure
 
-```
-project/
-│── app.py                      # Flask application
-│── test_app.py                 # Unit tests (pytest)
-│── requirements.txt            # Python dependencies
-│── render.yaml                 # Render deployment config
-│── .github/workflows/ci.yml    # GitHub Actions CI/CD pipeline
-│── README.md
-```
+The project was set up with the following structure:
 
-## Application Endpoints
+- `app.py` — the main backend application
+- `test_app.py` — unit tests
+- `requirements.txt` — project dependencies
+- `render.yaml` — Render deployment configuration
+- `.github/workflows/ci.yml` — the CI/CD pipeline workflow
 
-| Route | Description |
-|-------|-------------|
-| `GET /` | Home — returns a welcome message and status |
-| `GET /health` | Health check endpoint |
-| `GET /about` | App metadata (name, version, description) |
+---
 
-## Running Locally
+## Unit Tests
 
-```bash
-# Install dependencies
-pip install -r requirements.txt
+A unit test file was created to test the core functionality of the application. Tests were verified to pass locally before pushing to GitHub.
 
-# Start the app
-python app.py
-```
+![alt text](public/3.png)
 
-Visit `http://localhost:5000` in your browser.
-
-## Running Tests
-
-```bash
-pytest test_app.py -v
-```
-
-All tests must pass before the pipeline deploys.
+---
 
 ## CI/CD Pipeline
 
-The pipeline is defined in [.github/workflows/ci.yml](.github/workflows/ci.yml) and triggers on every push to `main`.
+A GitHub Actions workflow was created at `.github/workflows/ci.yml`. The pipeline runs automatically on every push to the main branch and includes the following steps:
 
-### Stages
+- **Checkout** — pulls the latest code
+- **Set up Python** — configures the Python environment
+- **Install dependencies** — installs packages from requirements.txt
+- **Run tests** — runs pytest to execute all unit tests
+- **Deploy** — triggers deployment to Render
 
-1. **Build** — checks out code and installs Python dependencies via `pip install -r requirements.txt`
-2. **Test** — runs the full test suite with `pytest test_app.py -v`
-3. **Deploy** — triggers a Render deploy hook (via `RENDER_DEPLOY_HOOK` secret) on successful tests
+![alt text](<public/2.png>)
 
-### Setting Up Auto-Deploy on Render
+---
 
-1. Create a new **Web Service** on [Render](https://render.com) and connect your GitHub repo.
-2. Set **Build Command**: `pip install -r requirements.txt`
-3. Set **Start Command**: `gunicorn app:app`
-4. Copy the **Deploy Hook URL** from Render → Settings → Deploy Hook.
-5. Add it as a GitHub secret named `RENDER_DEPLOY_HOOK` in your repo's Settings → Secrets → Actions.
+## Deployment
 
-Every push to `main` will now automatically build, test, and deploy.
+The app was connected to Render with auto-deploy enabled. Every push to the main branch triggers a fresh deployment automatically.
 
-## Dependencies
+![alt text](<public/1.png>)
+---
 
-| Package | Purpose |
-|---------|---------|
-| `flask` | Web framework |
-| `pytest` | Test runner |
-| `gunicorn` | Production WSGI server (used by Render) |
+## Live App
+
+https://pemaloselmaurer-02240353-dso101-a4.onrender.com
